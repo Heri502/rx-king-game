@@ -159,12 +159,11 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		return fetch(file).then(function (response) {
+		return fetch(file + ((file.endsWith('.pck') || file.endsWith('.wasm.gz')) ? '?v=aman2' : '')).then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
 			if (file.endsWith('.wasm.gz')) {
-				// RX-KING: dekompresi wasm gzip di browser (GitHub Pages menyajikan .gz apa adanya)
 				if (typeof DecompressionStream === 'undefined') {
 					return Promise.reject(new Error('Browser tidak mendukung DecompressionStream; pakai Chrome/Android terbaru.'));
 				}
@@ -678,7 +677,7 @@ const Engine = (function () {
 	Engine.load = function (basePath, size) {
 		if (loadPromise == null) {
 			loadPath = basePath;
-			loadPromise = preloader.loadPromise(`${loadPath}.wasm.gz`, size, true); // RX-KING: wasm dikompres gzip agar <25MB untuk upload GitHub
+			loadPromise = preloader.loadPromise(`${loadPath}.wasm.gz`, size, true); // RX-KING: wasm gzip <25MB
 			requestAnimationFrame(preloader.animateProgress);
 		}
 		return loadPromise;

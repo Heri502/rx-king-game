@@ -95,9 +95,20 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1676080,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+// RX-KING aman HP: batasi pixel ratio canvas (DPR 3 di HP = framebuffer raksasa -> hitam)
+try{var __dpr=Math.min(window.devicePixelRatio||1,1.5);Object.defineProperty(window,'devicePixelRatio',{get:function(){return __dpr;}});}catch(e){}
+function rxkingError(msg){var o=document.getElementById('rxking-error');if(!o){o=document.createElement('div');o.id='rxking-error';o.style.cssText='position:fixed;inset:0;background:#141a33;color:#fff;display:flex;flex-direction:column;gap:16px;justify-content:center;align-items:center;text-align:center;padding:24px;font-family:sans-serif;z-index:99';document.body.appendChild(o);}o.innerHTML='<div style="font-size:22px;font-weight:bold">RX-KING gagal tampil</div><div>'+msg+'</div><button onclick="location.reload()" style="font-size:18px;padding:12px 28px;border:0;border-radius:10px;background:#f5820b;color:#fff">COBA LAGI</button><div style="opacity:.7;font-size:13px">Kalau tetap gagal, buka di Chrome terbaru dan tutup tab lain.</div>';}
+window.addEventListener('error',function(e){if(e.message)rxkingError(e.message);});
+document.addEventListener('DOMContentLoaded',function(){
+ var c=document.getElementById('canvas');
+ if(c){c.addEventListener('webglcontextlost',function(e){e.preventDefault();rxkingError('Grafis HP kehabisan memori (WebGL context lost).');});}
+ try{var t=document.createElement('canvas');if(!t.getContext('webgl2'))rxkingError('Browser/HP ini tidak mendukung WebGL2 yang dibutuhkan game.');}catch(e){rxkingError('WebGL2 tidak tersedia: '+e.message);}
+});
+</script>
+<script src="index.js?v=aman2"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1677248,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
